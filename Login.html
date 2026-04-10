@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  background:#0b0f1a;
+  font-family:system-ui;
+  color:white;
+}
+
+.box{
+  max-width:350px;
+  margin:50px auto;
+  padding:20px;
+  background:#111827;
+  border-radius:15px;
+}
+
+input,button{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:none;
+  border-radius:8px;
+}
+
+input{
+  background:#000;
+  color:#0ff;
+}
+
+button{
+  background:#0ff;
+  color:black;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Login</h2>
+
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+  <span id="toggle" onclick="togglePass()">show</span>
+
+<button onclick="login()">Login</button>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+function login(){
+  let users = JSON.parse(localStorage.getItem("users")) || [] ;
+
+  if(users.length === 0){
+    alert("No account found. Signup first");
+    window.location.href = "Signup.html";
+    return;
+  }
+  let user = users.find(u => 
+  u.email === email.value && u.password === password.value
+  );
+  
+  if(user){
+    localStorage.setItem("loggedIn","true");
+    localStorage.setItem("loggedInUser", JSON.stringify(user));
+    
+    setTimeout(() => {
+    window.location.href = "index.html";
+  },500);
+  }else{
+    alert("Wrong email or Password");
+  }
+}
+/* =========================
+   SHOW / HIDE PASSWORD
+========================= */
+function togglePass(){
+  let p = document.getElementById("password");
+  let t = document.getElementById("toggle");
+
+  if(p.type === "password"){
+    p.type = "text";
+    t.textContent = "hide";
+  }else{
+    p.type = "password";
+    t.textContent = "show";
+  }
+}
+
+    // LOGOUT SYSTEM //
+    
+    function logout(){
+
+  localStorage.removeItem("loggedIn");
+  localStorage.removeItem("loggedInUser");
+
+  alert("You have logged out");
+
+  window.location.href = "Signup.html";
+
+}
+    
+</script>
+
+</body>
+</html>

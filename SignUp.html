@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  background:#0b0f1a;
+  font-family:system-ui;
+  color:white;
+}
+
+.box{
+  max-width:350px;
+  margin:20px auto;
+  padding:40px ;
+  background:#111827;
+  border-radius:15px;
+}
+
+input,button{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:none;
+  border-radius:8px;
+}
+
+input{
+  background:#000;
+  color:#0ff;
+}
+
+button{
+  background:#0ff;
+  color:black;
+  font-weight:bold;
+}
+
+#strength{
+  font-size:14px;
+}
+
+.pass-box{
+  position:relative;
+}
+
+.pass-box input{
+  padding-right:10px;
+}
+
+#toggle{
+  position:absolute;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%);
+  cursor:pointer;
+  font-size:18px;
+  color:#0ff;
+  user-select:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2 id="signup">Signup</h2>
+
+<input id="username" placeholder="Username">
+<input id="email" placeholder="Email">
+<div class="pass-box">
+  <input id="password" type="password" placeholder="Password" >
+  
+  <span id="toggle" onclick="togglePass()">show</span>
+</div>
+
+<p id="strength"></p>
+
+<button onclick="signup()">Signup</button>
+  <a href="Login.html">Already have an account</a>
+<p id="msg"></p>
+
+</div>
+
+<script>
+/* =========================
+   PASSWORD STRENGTH
+========================= */
+function checkStrength(){
+  let p = password.value;
+  let s = document.getElementById("strength");
+
+  if(p.length < 6){
+    s.textContent = "❌ Weak password";
+    s.style.color = "red";
+  }else if(p.match(/[A-Z]/) && p.match(/[0-9]/)){
+    s.textContent = "✅ Strong password";
+    s.style.color = "lime";
+  }else{
+    s.textContent = "⚠️ Good password";
+    s.style.color = "orange";
+  }
+}
+password.oninput = checkStrength;
+
+/* =========================
+   SIGNUP (MULTIPLE USERS)
+========================= */
+function signup(){
+  if(!username.value || !email.value || !password.value){
+    window.alert("Fill all fields");
+    return;
+  }
+
+  // ɗauko tsoffin users ko a fara sabo
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  // duba ko email ya riga ya wanzu
+  let exists = users.find(u => u.email === email.value);
+  if(exists){
+    document.getElementById("msg").textContent =
+      "❌ Account with this email already exists";
+    document.getElementById("msg").style.color = "red";
+    return;
+  }
+
+  // ƙara sabon user
+  users.push({
+    username: username.value,
+    email: email.value,
+    password: password.value
+  });
+
+  // adana users gaba ɗaya
+  localStorage.setItem("users", JSON.stringify(users));
+
+  document.getElementById("msg").textContent =
+    "✅ Signup successful";
+  document.getElementById("msg").style.color = "lime";
+
+  document.getElementById("signup").textContent =
+    `Thank You for Choosing Us ${username.value}`;
+
+  // redirect
+  setTimeout(() => {
+    window.location.href = "index.html";
+  },1500);
+}
+
+/* =========================
+   SHOW / HIDE PASSWORD
+========================= */
+function togglePass(){
+  let p = document.getElementById("password");
+  let t = document.getElementById("toggle");
+
+  if(p.type === "password"){
+    p.type = "text";
+    t.textContent = "hide";
+  }else{
+    p.type = "password";
+    t.textContent = "show";
+  }
+}
+</script>
+
+</body>
+</html>

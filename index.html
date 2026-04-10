@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NextGen Skills Academy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    padding-top:60px;
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:#f4f6f8;
+    color:#222;
+animation: bgMove 10s ease infinite;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  margin-bottom:20px;
+  width:98%;
+  z-index:1000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 15px;
+  background:#111827;
+}
+
+/* ===== DROPDOWN ===== */
+.dropdown{
+  position:relative;
+}
+
+.dropdown button{
+  background:linear-gradient(135deg,#38bdf8,#2563eb);
+  color:white;
+  padding:10px 15px;
+  border:none;
+  cursor:pointer;
+  border-radius:8px;
+  font-size:1.2rem;
+}
+
+/* Menu box */
+.dropdown .content{
+  position:absolute;
+  top:120%;
+  right:0;
+  background:rgba(79,70,229,0.95);
+  min-width:180px;
+  border-radius:10px;
+  overflow:hidden;
+
+  /* animation */
+  opacity:0;
+  transform:translateY(10px);
+  pointer-events:none;
+  transition:0.3s ease;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+/* show menu */
+.dropdown .content.show{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+
+.dropdown a{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 15px;
+  color:white;
+  text-decoration:none;
+  font-size:0.95rem;
+}
+
+.dropdown a:hover{
+  background:rgba(255,255,255,0.15);
+}
+
+/* ===== MOBILE FIX ===== */
+@media(max-width:600px){
+  .dropdown .content{
+    right:auto;
+    left:0;
+    width:100%;
+  }
+}
+
+/* HEADER */
+header{
+    background:#0a2540;
+    width:100%;
+    color:white;
+    padding:40px 20px;
+    text-align:center;
+}
+
+header img{
+    width:120px;
+    border-radius:12px;
+    margin-top:15px;
+    box-shadow:0px 15px 20px rgba(0, 0, 0, 0.2), 0px 15px 20px rgba(0, 0, 0, 0.2); 
+}
+nav{
+    background:#081c33;
+    padding:15px;
+    margin:auto;
+    width:100%;
+    box-shadow:0px 15px 20px rgba(0, 0, 0, 0.2), 0px 15px 20px rgba(0, 0, 0, 0.2); 
+}
+
+nav ul{
+    
+    list-style:none;
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    padding:0;
+    margin:0;
+}
+
+nav a{
+  font-size:1.2rem;
+  background-color:green;
+  padding:5px; 
+  margin:5px 2px;
+  border-radius:5px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+nav a {
+  transition:
+    transform .4s ease,
+    box-shadow .4s ease,
+    filter .4s ease,
+    background-color .4s ease,
+    color .4s ease;
+}
+
+nav a:hover{
+  transform: translateY(-5px); /* motsa sama */
+  background-color: lightgreen;
+  color: black;
+}
+/* SECTION */
+section{
+    padding:40px 20px;
+    max-width:900px;
+    margin:auto;
+}
+
+/* BOX */
+.box{
+     color:#08100c;
+    background:white;
+    padding:25px;
+    margin-bottom:25px;
+    border-radius:10px;
+    box-shadow:0px 15px 20px rgba(0, 0, 0, 0.2), 0px 15px 20px rgba(0, 0, 0, 0.2); 
+}
+
+.box h2{
+    color:#0a2540;
+}
+
+
+
+/* BUTTON */
+.btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:14px2 25px;
+    background:#25D366;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+/* FOOTER */
+footer{
+    background:#0a2540;
+    color:white;
+    text-align:center;
+    padding:15px;
+    font-size:14px;
+}
+body.dark{
+    background:#0f172a;
+    color:#e5e7eb;
+}
+
+body.dark header,
+body.dark footer{
+    background:#020617;
+}
+
+/* ===============================
+   BUTTON WRAPPER (FLEXBOX CENTER)
+================================ */
+#button-wrapper{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:22px;
+  flex-wrap:wrap;
+  margin:60px 0;
+}
+
+/* remove link default style */
+.btn-link{
+  text-decoration:none;
+}
+
+/* ===============================
+   GRADIENT BUTTON CORE
+================================ */
+@property --button-fill{
+  syntax:"<color>";
+  inherits:true;
+  initial-value:transparent;
+}
+
+.gradient-button{
+  padding:16px 34px;
+  border-radius:100vw;
+  border:2px solid transparent;
+
+  background:
+    linear-gradient(#000, #000) padding-box,
+    conic-gradient(
+      #ff5f6d,
+      #ffc371,
+      #4facfe,
+      #43e97b,
+      #ff5f6d
+    ) border-box;
+
+  background-clip:padding-box, border-box;
+
+  color:white;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  transition:
+    transform .4s ease,
+    box-shadow .4s ease,
+    filter .4s ease;
+}
+
+/* ===============================
+   HOVER EFFECT
+================================ */
+.gradient-button:hover{
+  transform:translateY(-6px) scale(1.04);
+  box-shadow:0 18px 35px rgba(0,0,0,.35);
+  filter:brightness(1.15);
+}
+
+/* CLICK FEEL */
+.gradient-button:active{
+  transform:scale(.97);
+}
+
+/* ===============================
+   RESPONSIVE DESIGN
+================================ */
+
+/* 📱 PHONE */
+@media (max-width:600px){
+  .button-wrapper{
+    flex-direction:column;
+    gap:16px;
+  }
+
+  .gradient-button{
+    font-size:14px;
+    padding:13px 24px;
+  }
+}
+
+/* 📲 TABLET */
+@media (min-width:601px) and (max-width:900px){
+  .gradient-button{
+    font-size:15px;
+    padding:15px 30px;
+  }
+}
+
+/* 🖥️ PC */
+@media (min-width:901px){
+  .gradient-button{
+    font-size:17px;
+    padding:18px 38px;
+  }
+}
+p{
+  font-weight:bold;
+}
+.imgme{
+  height:400px;
+  width:300px;
+  max-width:100%;
+  object-fit:cover;
+  vertical-align: middle;
+  border-radius:20px;
+  box-shadow:0px 15px 20px rgba(0, 0, 0, 0.2), 0px 15px 20px rgba(0, 0, 0, 0.2); 
+  
+}
+.wrapper{
+  padding: 0 10px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content: space-around;
+  gap:5rem;
+  margin-bottom:25px;
+}
+.intro{
+  flex:1;
+}
+img:hover{
+  transform:scaleX(360deg);
+  transition:2s;
+}
+h1{
+  font-family: "Bungee Spice", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+#home{
+  
+  font-family: "Bungee Shade", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.junior{
+  
+  font-family: "Bungee Inline", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.images{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap :3rem;
+}
+.set-width{
+   width:300px;
+    height:150px;
+     max-width:100%;
+      padding:15px;
+       border-radius:15px;
+          box-shadow:0px 15px 20px rgba(0, 0, 0, 0.2), 0px 15px 20px rgba(0, 0, 0, 0.2); 
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Bungee+Spice&display=swap" rel="stylesheet">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee+Inline&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<!-- ===== NAVBAR ===== -->
+<div class="navbar">
+  <h3 style="color :gray;">NextGen Skills Academy</h3>
+
+<div class="dropdown">
+    <button onclick="toggleMenu()">☰</button>
+
+    <div class="content" id="menu">
+      <a href="#home">🏠 Home</a>
+      <a href="#button-wrapper">💻 Coding </a>
+      <a href="#button-wrapper">📘 Trading</a>
+      <a href="SignUp.html">📝 Sign Up</a>
+      <a href="Login.html">🔐 Login</a>
+      <a href="#About-Academy">About Academy</a>
+    </div>
+  </div>
+</div>
+
+<header>
+
+<h1 id="home">NextGen skills Academy</h1><hr>
+<p class="junior">Learn Coding & Trading from Beginner to Professional</p>
+
+<small>Founded by Abbas Mannir (Junior)</small><br>
+
+<img src="computer.jpg" alt="Academy Logo">
+
+</header>  
+
+<nav>
+
+<ul>
+<li><a href="#home" >Home</a></li>
+<li><a href="#Coding">Coding</a></li>
+<li><a href="#Trading">Trading</a></li>
+<li><a href="#button-wrapper">Programs</a></li>
+</ul>
+</nav>
+<section>
+
+<div class="wrapper">
+  <div class="profile">
+<img src="Jr-dev.jpg" alt="My Picture" class="imgme" id="About-Academy">
+</div>
+ <div class="intro">
+  <h1 id="About-Academy">About Academy</h1><hr>
+  <p style="background-color:#fff; box-shadow:0px 15px 20px rgba(0, 0, 0, 0.2); , 0px 15px 20px rgba(0, 0, 0, 0.2); border-radius :5px; padding:30px 30px; ">
+     <strong>NEXTGEN SKILLs ACADEMY</strong> is a learning platform created to help young people build real, practical skills in Coding and Trading.
+Our focus is on clarity, discipline, and step-by-step mentorship — guiding beginners from zero knowledge to confident, skillful practice.
+We believe in learning by doing, managing risk, and creating long-term opportunities through technology and financial education.
+  </p>
+
+  <h1>
+    About Me
+  </h1><hr>
+  <p style="background-color:#fff; box-shadow:0px 15px 20px rgba(0, 0, 0, 0.2); , 0px 15px 20px rgba(0, 0, 0, 0.2); border-radius :5px; padding:30px 30px; " >
+    My name is Abbas Mannir, also known as Junior. I am a focused and self-driven individual with a strong passion for Forex trading and software development.
+I specialize in market analysis, Forex trading strategies, and I am actively building my skills in web development (frontend & backend). I am committed to continuous learning, discipline, and long-term growth, both in technology and financial markets.
+I approach challenges with confidence, patience, and a growth mindset. My goal is to become a highly skilled developer and a consistently profitable trader, using knowledge, strategy, and technology to create real value and impact.
+  </p> 
+</div>
+</div>
+  
+<div class="box">
+<h2 id="Coding">💻 Coding Program</h2><hr>
+<p>
+Learn Web Development from scratch using your phone or computer.
+You will learn HTML, CSS, JavaScript and real-world projects.
+</p>
+</div>
+
+<div class="box">
+<h2 id="Trading">📈 Trading Program</h2><hr>
+<p>
+Learn professional trading using Price Action and Smart Money Concepts,
+with proper risk management and psychology.
+</p>
+</div>
+
+
+<div class="box">
+  <h3>Who This Is For</h3><hr>
+      <ul class="check">
+        <li>Complete beginners</li>
+        <li>Students with laptops  without it</li>
+        <li>Anyone who wants a tech skill</li>
+        <li>People aiming to earn online</li>
+      </ul>
+</div>
+
+<div class="box">
+<h2>🎓 Mentorship</h2><hr>
+<p>
+This mentorship is built for anyone who wants real skills, clear direction, and consistent growth.
+No confusion. No guessing. Just structured guidance from beginner to professional.
+Select your path below: Coding or Trading. ⬇️👇⬇️
+</p>
+
+</div>
+
+ <div class="images">
+     <img src="Forex1.png" alt="Forex1.png" class="set-width">
+          <img src="Forex2.jpg" alt="Forex1.png" class="set-width">
+               <img src="Forex3.jpg" alt="Forex1.png" class="set-width">
+                <img src="Coding1.jpg" alt="Coding1.jpg" class="set-width">
+          <img src="Coding2.jpg" alt="Coding2.jpg" class="set-width">
+     <img src="Coding3.jpg" alt="Coding3.jpg" class="set-width">
+ </div>
+</section>
+
+<div id="button-wrapper" class="box">
+  
+  <a href="coding.html" class="btn-link">
+    <button class="gradient-button">
+      📘 Coding Program
+    </button>
+  </a>
+
+  <a href="Trading.html" class="btn-link">
+    <button class="gradient-button">
+      📈 Trading Program
+    </button>
+  </a>
+
+</div>
+</div>
+
+  
+<footer>
+© 2026 NextGen Skills Academy
+</footer>
+<script>
+
+
+// Run after page load
+document.addEventListener("DOMContentLoaded", function(){
+
+  /* 🌙 DARK MODE */
+  window.toggleDark = function(){
+    document.body.classList.toggle("dark");
+  }
+
+  /* 📂 DROPDOWN MENU */
+  window.toggleMenu = function(){
+    const menu = document.getElementById("menu");
+    if(menu){
+      menu.classList.toggle("show");
+    }
+  }
+
+  /* ❌ CLOSE MENU WHEN CLICK OUTSIDE */
+  document.addEventListener("click", function(e){
+    const dropdown = document.querySelector(".dropdown");
+    const menu = document.getElementById("menu");
+
+    if(dropdown && !dropdown.contains(e.target)){
+      menu.classList.remove("show");
+    }
+  });
+
+  /* 🔐 LOGIN CHECK */
+  let loggedIn = localStorage.getItem("loggedIn");
+
+  if(loggedIn !== "true"){
+    alert("Please SignUp first");
+    window.location.href = "SignUp.html";
+  }
+
+});
+
+
+</script>
+</body>

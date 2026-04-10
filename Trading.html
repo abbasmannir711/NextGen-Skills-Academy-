@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Trading Program | Abbas Coding & Trading Academy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== BASE ===== */
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{
+  font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:#f5f7fb;
+  color:#1f2937;
+  line-height:1.6;
+  transition: background 0.3s, color 0.3s;
+  padding-top:70px;
+}
+
+/* ===== NAVIGATION ===== */
+nav{
+  background:#0a2540;
+  padding:14px 20px;
+}
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:18px;
+  justify-content:center;
+}
+nav a{
+  font-size:1.2rem;
+  background-color:green;
+  padding:5px; 
+  margin:5px 2px;
+  border-radius:5px;
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+}
+nav a:hover{ text-decoration:underline; }
+
+/* ===== HERO ===== */
+.hero{
+  background: linear-gradient(135deg, rgba(10,37,64,0.8), rgba(18,58,107,0.8)),
+              url('header-image.jpg') no-repeat center center;
+  background-size:cover;
+  color:#fff;
+  padding:60px 20px;
+  text-align:center;
+  
+}
+
+.hero h1{ margin-bottom:12px; font-size:2.4rem; }
+.hero p{ max-width:720px; margin:0 auto; opacity:.95; font-size:1.1rem; }
+
+/* ===== CONTAINER ===== */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+/* ===== FLEXBOX GRID ===== */
+.grid{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.card{
+  background:#fff;
+  border-radius:14px;
+  padding:22px;
+  box-shadow:0px 15px 20px rgba(0, 0, 0, 0.2), 0px 15px 20px rgba(0, 0, 0, 0.2); 
+  flex:1;
+  min-width:260px;
+}
+.card h3{ margin-top:0; color:#0a2540; }
+ul.check{ padding-left:18px; }
+ul.check li{ margin-bottom:8px; }
+
+/* ===== CTA ===== */
+.cta{
+  background:#0a2540;
+  color:#fff;
+  border-radius:16px;
+  padding:28px;
+  text-align:center;
+  margin-top:30px;
+  box-shadow:0px 15px 20px rgba(0, 0, 0, 0.2), 0px 15px 20px rgba(0, 0, 0, 0.2); 
+}
+.cta a{
+  display:inline-block;
+  margin-top:12px;
+  padding:14px 24px;
+  background:#25D366;
+  color:#fff;
+  text-decoration:none;
+  border-radius:10px;
+  font-weight:700;
+}
+
+/* ===== CONTACT GRID ===== */
+.contact-grid{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-top:40px;
+}
+.contact-item{
+  flex:1;
+  min-width:260px;
+  background:#fff;
+  padding:22px;
+  border-radius:14px;
+  box-shadow:0px 15px 20px rgba(0, 0, 0, 0.2),0px 15px 20px rgba(0, 0, 0, 0.2); 
+  text-align:center;
+}
+.contact-item img{
+  width:100px;
+  margin-bottom:12px;
+}
+.contact-item h3{
+  color:#0a2540;
+  margin-bottom:8px;
+}
+.contact-item a{
+  display:inline-block;
+  margin-top:6px;
+  color:#0a2540;
+  font-weight:600;
+  text-decoration:none;
+}
+.contact-item a:hover{
+  text-decoration:underline;
+}
+
+/* ===== FLOATING WHATSAPP ===== */
+.whatsapp-float{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  background:#25D366;
+  color:#fff;
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  text-decoration:none;
+  box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#0a2540;
+  color:#fff;
+  text-align:center;
+  padding:16px;
+  margin-top:40px;
+  font-size:14px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:600px){
+  .hero{ padding:40px 16px; }
+  nav ul{ gap:12px; flex-wrap:wrap; }
+  .container{ padding:28px 16px; }
+}
+ img{
+  max-width:100%;
+  height:auto;
+  border-radius:16px;
+  margin-top:16px;
+  box-shadow:0px 15px 20px rgba(0, 0, 0, 0.2), 0px 15px 20px rgba(0, 0, 0, 0.2); 
+  border:2px dashed #081;
+  border-bottom:2px dashed red;
+
+  opacity:1;
+
+  transition:
+    opacity .4s ease,
+    transform .5s ease,
+    box-shadow .5s ease,
+    border-color .5s ease;
+}
+
+/* HOVER EFFECT */
+img:hover{
+  opacity:0.8;
+
+  transform:
+    translateY(-6px)
+    scale(1.05)
+    rotate(.5deg);
+
+  box-shadow:0 18px 35px rgba(0,0,0,.25);
+
+  border-color:#25D366;
+}
+.hero h1{
+    font-family: "Bungee Spice", sans-serif;
+    font-size: 3rem;
+}
+/* SMALL VIDEO CARD */
+/* GRID CONTAINER */
+.video-container{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap:20px;
+  padding:20px;
+}
+
+/* SINGLE CARD */
+.video-box{
+  cursor:pointer;
+}
+.video-box{
+  width:100%;
+  cursor:pointer;
+  position:relative;
+  align-items:center;
+  margin:0;
+}
+
+.video-box img{
+  width:100%;
+  border-radius:10px;
+  
+}
+
+/* PLAY BUTTON */
+.play-btn{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  font-size:40px;
+  color:white;
+}
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.9);
+  justify-content:center;
+  align-items:center;
+}
+
+.modal iframe{
+  width:90%;
+  height:80%;
+}
+
+.close{
+  position:absolute;
+  top:20px;
+  right:30px;
+  font-size:30px;
+  color:white;
+  cursor:pointer;
+}
+.Lesson-btn{
+  color:#08100c;
+    background:white;
+    padding:25px ;
+    margin-top:5px;
+    margin-bottom:5px;
+    border-radius:10px;
+    box-shadow:0px 15px 20px rgba(0, 0, 0, 0.2), 0px 15px 20px rgba(0, 0, 0, 0.2); 
+}
+
+/* 📱 RESPONSIVE */
+@media(max-width:768px){
+  .player-container{
+    flex-direction:column;
+  }
+}
+@media(max-width:600px){
+  .hero h1{
+    font-size:1.8rem;
+  }
+
+  iframe{
+    height:250px;
+  }
+}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav style="position:fixed; top:0; left:0; width:100%;">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="coding.html">Coding</a></li>
+    <li><a href="#contact Us">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>📈 Trading <sub>Program</sub></h1><hr>
+  <p>Learn professional crypto and forex trading from beginner to expert. 
+  Master Price Action, Smart Money Concepts, Risk Management and Trading Psychology.</p>
+  <img src="Trading-pic.jpg" alt="my trading logo">
+</section>
+
+<!-- CONTENT -->
+<!-- SMALL VIDEO -->
+<div class="video-container">
+<div class="video-box" onclick="openVideo('3iCJrejnb7g')">
+  <button class="Lesson-btn">INTRODUCTION</button>
+  <img src="https://img.youtube.com/vi/3iCJrejnb7g/hqdefault.jpg">
+  <div class="play-btn">▶</div>
+</div>
+<div class="video-box" onclick="openVideo('CcmmkL6ZfRU')">
+  <button class="Lesson-btn">▶ Lesson 1</button>
+  <img src="https://www.youtube.com/embed/CcmmkL6ZfRU">
+  <div class="play-btn">▶</div>
+  
+</div>
+
+<div class="video-box" onclick="openVideo(`3iCJrejnb7g`)">
+  <button class="Lesson-btn">▶ Lesson  2 </button>
+  <img src="https://img.youtube.com/vi/3iCJrejnb7g/hqdefault.jpg">
+  <div class="play-btn">▶</div>
+</div>
+
+<div class="video-box" onclick="openVideo(`3iCJrejnb7g`)">
+  <button class="Lesson-btn">▶ Lesson  3 </button>
+ <img src="https://img.youtube.com/vi/3iCJrejnb7g/hqdefault.jpg">
+ <div class="play-btn">▶</div>
+</div>
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <span class="close" onclick="closeVideo()">×</span>
+  <iframe id="videoFrame" allowfullscreen></iframe>
+</div>
+
+</div>
+<section class="container">
+
+  <!-- FLEXBOX GRID -->
+  <div class="grid">
+
+    <div class="card">
+      <h3>What You Will Learn</h3><hr>
+      <ul class="check">
+        <li>Price Action Trading</li>
+        <li>Smart Money Concepts (SMC)</li>
+        <li>Support & Resistance Analysis</li>
+        <li>Liquidity, Order Blocks & Fair Value Gaps</li>
+        <li>Risk Management & Trading Psychology</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Who This Is For</h3><hr>
+      <ul class="check">
+        <li>Beginner traders</li>
+        <li>Those struggling with losses</li>
+        <li>Anyone serious about making consistent profits</li>
+        <li>People who want mentorship guidance</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>How We Teach</h3><hr>
+      <ul class="check">
+        <li>Step-by-step lessons</li>
+        <li>Practical examples on charts</li>
+        <li>Trading psychology tips</li>
+        <li>WhatsApp support for questions</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <h2>Start Trading Today</h2><hr>
+    <p>Join our mentorship and get guided from beginner to professional trader.</p>
+    <a href="https://api.whatsapp.com/send?phone=2349045024862&text=Hello%20I%20want%20to%20learn%20trading" target="_blank">
+      Contact on WhatsApp
+    </a>
+  </div>
+
+  <!-- CONTACT GRID WITH IMAGES -->
+  <div class="contact-grid" id="contact Us">
+    <div class="contact-item">
+      
+      <h3>📞 Phone Number</h3>
+      <p>+234 904 502 4862</p>
+    </div>
+    <div class="contact-item">
+      
+      <h3>✉️ Email</h3>
+      <p>nextgenskillsacademy45@gmail.com</p>
+    </div>
+    <div class="contact-item">
+      
+      <h3>💬 WhatsApp</h3>
+      <p>Chat on WhatsApp</p>
+      <p>+2349069189866</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- FLOATING WHATSAPP -->
+<a class="whatsapp-float" href="https://api.whatsapp.com/send?phone=2349045024862&text=Hello%20I%20want%20to%20learn%20trading" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<footer>
+  © 2026 NextGen Skills Academy
+</footer>
+<script>
+  
+
+function openVideo(id){
+  document.getElementById("modal").style.display = "flex";
+  document.getElementById("videoFrame").src =
+    "https://www.youtube.com/embed/" + id + "?autoplay=1";
+}
+
+function closeVideo(){
+  document.getElementById("modal").style.display = "none";
+  document.getElementById("videoFrame").src = "";
+}
+</script>
+</body>
+</html>
